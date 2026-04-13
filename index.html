@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strategic Rebranding Plan | Faculty of Business</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0d1b2d;
+      --panel: rgba(14, 27, 44, 0.86);
+      --panel-2: rgba(17, 34, 56, 0.9);
+      --line: rgba(255,255,255,0.1);
+      --text: #eaf2ff;
+      --muted: #b6c7e6;
+      --accent: #56c6ff;
+      --accent-2: #7bf1c8;
+      --warn: #ffd166;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 22px;
+      --max: 1260px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(86,198,255,0.18), transparent 26%),
+        radial-gradient(circle at 85% 18%, rgba(123,241,200,0.14), transparent 22%),
+        linear-gradient(180deg, #06101d 0%, #081526 52%, #07111f 100%);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 16, 29, 0.72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #03111c;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      border-color: rgba(86,198,255,0.45);
+      background: rgba(86,198,255,0.08);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      position: relative;
+      padding: 78px 0 44px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .glass {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-card {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -15% -30% auto;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(86,198,255,0.18), transparent 60%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(86,198,255,0.12);
+      border: 1px solid rgba(86,198,255,0.22);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3, h4 { margin: 0 0 14px; line-height: 1.15; }
+    h1 { font-size: clamp(2.3rem, 4vw, 4.4rem); letter-spacing: -0.04em; }
+    h2 { font-size: clamp(1.6rem, 2.2vw, 2.4rem); letter-spacing: -0.03em; }
+    h3 { font-size: 1.22rem; }
+    p { margin: 0 0 16px; color: var(--muted); }
+
+    .lead {
+      font-size: 1.06rem;
+      max-width: 66ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      transition: 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #4ab4ff);
+      color: #04131f;
+      box-shadow: 0 16px 38px rgba(86,198,255,0.25);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.02);
+      color: var(--text);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .hero-side {
+      display: grid;
+      gap: 20px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .stat {
+      padding: 22px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      min-height: 144px;
+    }
+
+    .stat .value {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 6px;
+    }
+
+    .stat .label {
+      color: var(--text);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .stat small {
+      display: block;
+      color: var(--muted);
+    }
+
+    .summary-card {
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(86,198,255,0.08), rgba(255,255,255,0.02));
+    }
+
+    .summary-card ul,
+    .pillar-card ul,
+    .objective-card ul,
+    .insight ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 34px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .section-head p { max-width: 72ch; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .objective-card,
+    .pillar-card,
+    .insight,
+    .timeline-card,
+    .kpi-card,
+    .table-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .objective-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .objective-card::before,
+    .pillar-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .tag {
+      display: inline-flex;
+      margin-bottom: 14px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(123,241,200,0.12);
+      color: var(--accent-2);
+      border: 1px solid rgba(123,241,200,0.16);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .kpis span {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .accent-line {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(86,198,255,0.5), rgba(255,255,255,0));
+      margin: 18px 0;
+    }
+
+    .table-card {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(86,198,255,0.08);
+      color: var(--text);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    td { color: var(--muted); }
+
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 22px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 19px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(86,198,255,0.5), rgba(123,241,200,0.18));
+    }
+
+    .timeline-card {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 18px;
+      align-items: start;
+      position: relative;
+    }
+
+    .timeline-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #03111c;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pillar-card h3,
+    .objective-card h3,
+    .timeline-card h3,
+    .insight h3 {
+      margin-bottom: 10px;
+    }
+
+    .foundation {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .callout {
+      padding: 24px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,209,102,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,209,102,0.16);
+      box-shadow: var(--shadow);
+    }
+
+    .callout strong { color: #fff0bf; }
+
+    .footer {
+      padding: 34px 0 60px;
+      color: var(--muted);
+    }
+
+    .footer-card {
+      padding: 24px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .muted { color: var(--muted); }
+    .tight p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .foundation,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .container { width: min(var(--max), calc(100% - 18px)); }
+      .hero-card, .objective-card, .pillar-card, .insight, .timeline-card, .kpi-card { padding: 20px; }
+      .nav-inner { align-items: flex-start; flex-direction: column; }
+      .nav-links { width: 100%; }
+      .nav-links a { flex: 1 1 auto; text-align: center; }
+      .stat-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-mark">FB</div>
+        <div>
+          <div>Strategic Rebranding Plan</div>
+          <small class="muted">Presentation webpage for Chapter 3 insights</small>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#objectives">SMART Objectives</a>
+        <a href="#implementation">Implementation</a>
+        <a href="#campaign">Campaign</a>
+        <a href="#pillars">Pillars</a>
+        <a href="#conclusion">Conclusion</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="overview">
+    <div class="container hero-grid">
+      <div class="hero-card">
+        <div class="eyebrow">Chapter 3 • Strategy, Branding, and Execution</div>
+        <h1>Repositioning the Faculty of Business for Visibility, Prestige, and Market Relevance</h1>
+        <p class="lead">
+          This presentation translates the uploaded Chapter 3 into a deployment-ready webpage that highlights the strategic SMART objectives, implementation roadmap, campaign pillars, KPIs, and concluding recommendations for strengthening academic visibility, employability, digital reputation, and internal brand identity.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#objectives">Explore strategic objectives</a>
+          <a class="btn btn-secondary" href="#pillars">View campaign pillars</a>
+        </div>
+        <div class="accent-line"></div>
+        <div class="grid-2 tight">
+          <div class="insight">
+            <h3>Core strategic direction</h3>
+            <p>The plan addresses operational weaknesses and the psychological drivers of prestige perception among students and parents.</p>
+          </div>
+          <div class="insight">
+            <h3>End-state ambition</h3>
+            <p>Position the Faculty as a modern, research-oriented, career-ready regional business school aligned with Egypt 2030.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="glass summary-card">
+          <h3>Executive summary</h3>
+          <ul>
+            <li>Five SMART objectives anchor the strategy from 2026 to 2028.</li>
+            <li>Implementation spans digital branding, content, partnerships, internships, alumni, and events.</li>
+            <li>Seven campaign pillars address prestige, employability, visibility, and modernity.</li>
+            <li>Success depends on measurable KPIs, phased rollout, and stakeholder involvement.</li>
+          </ul>
+        </div>
+        <div class="stat-grid">
+          <div class="stat">
+            <div class="value">+50%</div>
+            <div class="label">Indexed publications</div>
+            <small>Targeted growth between 2026 and 2028</small>
+          </div>
+          <div class="stat">
+            <div class="value">+60%</div>
+            <div class="label">Online engagement</div>
+            <small>Targeted by 2027 through consistent digital branding</small>
+          </div>
+          <div class="stat">
+            <div class="value">85%</div>
+            <div class="label">Employability rate</div>
+            <small>Graduate employability target by 2027</small>
+          </div>
+          <div class="stat">
+            <div class="value">+70%</div>
+            <div class="label">Student engagement</div>
+            <small>Branding activity engagement target within 18 months</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container foundation">
+      <div class="insight">
+        <span class="tag">Strategic Logic</span>
+        <h2>What the strategy is responding to</h2>
+        <p>
+          The chapter frames the faculty’s challenge as both structural and perceptual. It identifies weak academic visibility, inconsistent digital communication, limited experiential pathways, outdated curriculum cues, and insufficient research amplification as barriers to stronger market positioning.
+        </p>
+        <p>
+          At the same time, the chapter stresses that students and parents respond not only to operational performance, but also to prestige signals, social image, employability expectations, and visible evidence of graduate success.
+        </p>
+      </div>
+      <div class="callout">
+        <h3>Why this matters</h3>
+        <p><strong>Visibility</strong> turns internal performance into external reputation.</p>
+        <p><strong>Employability</strong> reduces uncertainty and strengthens perceived return on education.</p>
+        <p><strong>Digital professionalism</strong> counters outdated stereotypes and modernizes brand perception.</p>
+        <p><strong>Prestige signaling</strong> influences both student identity and parental confidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="objectives">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tag">3.0 Strategic SMART Objectives</span>
+          <h2>Five SMART objectives driving the rebranding strategy</h2>
+        </div>
+        <p>Each objective is tied to a distinct strategic gap identified in the chapter and supported by measurable KPIs for tracking implementation progress and institutional impact.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="objective-card">
+          <span class="tag">Objective 1</span>
+          <h3>Strengthening Academic Visibility and Research Output</h3>
+          <p>The chapter links publications to postgraduate demand, presenting research productivity as a powerful external signal of institutional credibility, legitimacy, and perceived quality.</p>
+          <p><strong>SMART Objective:</strong> Increase internationally indexed research publications by 50% between 2026 and 2028.</p>
+          <div class="kpis">
+            <span>Indexed publications</span>
+            <span>Citation rate</span>
+            <span>SCImago ranking</span>
+          </div>
+        </article>
+
+        <article class="objective-card">
+          <span class="tag">Objective 2</span>
+          <h3>Enhancing Digital Presence and Brand Communication</h3>
+          <p>The chapter argues that strong academic performance alone is insufficient if it is not clearly communicated through coherent, professional, and accessible digital channels.</p>
+          <p><strong>SMART Objective:</strong> Achieve full digital branding consistency across all platforms and increase online engagement by 60% by 2027.</p>
+          <div class="kpis">
+            <span>Website traffic</span>
+            <span>Social engagement rate</span>
+            <span>Webometrics ranking</span>
+          </div>
+        </article>
+
+        <article class="objective-card">
+          <span class="tag">Objective 3</span>
+          <h3>Improving Employability Positioning and Market Relevance</h3>
+          <p>The chapter highlights a gap between actual educational value and market perceptions of employability. Stronger communication of career outcomes is positioned as essential.</p>
+          <p><strong>SMART Objective:</strong> Increase graduate employability rate to 85% by 2027.</p>
+          <div class="kpis">
+            <span>Graduate employment rate</span>
+            <span>Internship participation</span>
+            <span>Industry partnerships</span>
+          </div>
+        </article>
+
+        <article class="objective-card">
+          <span class="tag">Objective 4</span>
+          <h3>Strengthening Competitive Positioning</h3>
+          <p>The chapter states that affordability, regional accessibility, and diverse specializations are existing strengths, but they must be translated into a distinct, visible market position.</p>
+          <p><strong>SMART Objective:</strong> Position the Faculty as a leading regional business school in the Delta region by 2028.</p>
+          <div class="kpis">
+            <span>Enrollment growth</span>
+            <span>Ranking improvement</span>
+            <span>International partnerships</span>
+          </div>
+        </article>
+
+        <article class="objective-card">
+          <span class="tag">Objective 5</span>
+          <h3>Building Internal Brand Identity and Student Engagement</h3>
+          <p>The chapter treats students as brand ambassadors whose participation, satisfaction, and advocacy shape long-term reputation from the inside out.</p>
+          <p><strong>SMART Objective:</strong> Increase student engagement in branding activities by 70% within 18 months.</p>
+          <div class="kpis">
+            <span>Participation rate</span>
+            <span>Satisfaction surveys</span>
+            <span>Alumni engagement</span>
+          </div>
+        </article>
+
+        <article class="objective-card">
+          <span class="tag">Strategic fit</span>
+          <h3>How the objectives work together</h3>
+          <p>Research visibility improves credibility. Digital consistency amplifies institutional strengths. Employability pathways strengthen value perception. Positioning sharpens differentiation. Internal engagement sustains reputation through stakeholder advocacy.</p>
+          <div class="kpis">
+            <span>Visibility</span>
+            <span>Prestige</span>
+            <span>Trust</span>
+            <span>Retention</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="implementation">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tag">3.1 Implementation Plan</span>
+          <h2>Execution roadmap across communications, partnerships, and engagement</h2>
+        </div>
+        <p>The implementation plan converts strategic intent into initiatives, key activities, timelines, responsible units, and measurable outcomes.</p>
+      </div>
+
+      <div class="table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Initiative</th>
+                <th>Key Activities</th>
+                <th>Timeline</th>
+                <th>Responsible Unit</th>
+                <th>Primary KPI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Digital Branding Development</td>
+                <td>Develop a structured social media strategy and update digital platforms.</td>
+                <td>6 months</td>
+                <td>Faculty administration &amp; communication team</td>
+                <td>Increase social media engagement by 30%</td>
+              </tr>
+              <tr>
+                <td>Content Creation Strategy</td>
+                <td>Publish alumni success stories, faculty achievements, and student activities.</td>
+                <td>Continuous</td>
+                <td>Media / PR team</td>
+                <td>4–6 posts per month</td>
+              </tr>
+              <tr>
+                <td>LinkedIn Professional Presence</td>
+                <td>Launch and manage an official LinkedIn page.</td>
+                <td>6–12 months</td>
+                <td>Communication team</td>
+                <td>Increase followers and engagement</td>
+              </tr>
+              <tr>
+                <td>Industry Partnerships</td>
+                <td>Establish collaborations with companies, banks, and accounting firms.</td>
+                <td>1–2 years</td>
+                <td>Faculty leadership &amp; career center</td>
+                <td>Number of partnership agreements</td>
+              </tr>
+              <tr>
+                <td>Internship Programs</td>
+                <td>Provide internships with partner organizations.</td>
+                <td>1–2 years</td>
+                <td>Career development office</td>
+                <td>Number of students in internships</td>
+              </tr>
+              <tr>
+                <td>Guest Lectures &amp; Workshops</td>
+                <td>Invite industry professionals for lectures and workshops.</td>
+                <td>Every semester</td>
+                <td>Academic departments</td>
+                <td>3–5 events per semester</td>
+              </tr>
+              <tr>
+                <td>Alumni Network Development</td>
+                <td>Create an alumni database and networking platform.</td>
+                <td>1 year</td>
+                <td>Alumni relations office</td>
+                <td>Number of registered alumni</td>
+              </tr>
+              <tr>
+                <td>Annual Alumni Event</td>
+                <td>Organize an alumni networking conference.</td>
+                <td>Annually</td>
+                <td>Faculty administration</td>
+                <td>Event attendance rate</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tag">3.2 Key Performance Indicators</span>
+          <h2>Performance dashboard</h2>
+        </div>
+        <p>The KPI set balances branding, academic reputation, market alignment, and alumni engagement to ensure that progress is visible across both reputation and operational outcomes.</p>
+      </div>
+      <div class="grid-2">
+        <div class="table-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>KPI Category</th>
+                  <th>Indicator</th>
+                  <th>Measurement Method</th>
+                  <th>Target</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Digital Branding</td>
+                  <td>Social media engagement rate</td>
+                  <td>Likes, shares, comments</td>
+                  <td>Increase by 30%</td>
+                </tr>
+                <tr>
+                  <td>Digital Branding</td>
+                  <td>Followers on official platforms</td>
+                  <td>Platform analytics</td>
+                  <td>Continuous growth</td>
+                </tr>
+                <tr>
+                  <td>Digital Branding</td>
+                  <td>Website traffic</td>
+                  <td>Monthly website visits</td>
+                  <td>Increase by 25%</td>
+                </tr>
+                <tr>
+                  <td>Academic Reputation</td>
+                  <td>Student satisfaction</td>
+                  <td>Survey results</td>
+                  <td>Above 80% satisfaction</td>
+                </tr>
+                <tr>
+                  <td>Academic Reputation</td>
+                  <td>Program enrollment growth</td>
+                  <td>Enrollment statistics</td>
+                  <td>Annual increase</td>
+                </tr>
+                <tr>
+                  <td>Market Alignment</td>
+                  <td>Industry partnerships</td>
+                  <td>Signed agreements</td>
+                  <td>Increase annually</td>
+                </tr>
+                <tr>
+                  <td>Market Alignment</td>
+                  <td>Internship placements</td>
+                  <td>Number of participating students</td>
+                  <td>At least 20% of students</td>
+                </tr>
+                <tr>
+                  <td>Alumni Engagement</td>
+                  <td>Registered alumni</td>
+                  <td>Alumni database</td>
+                  <td>Continuous growth</td>
+                </tr>
+                <tr>
+                  <td>Alumni Engagement</td>
+                  <td>Alumni event participation</td>
+                  <td>Event attendance</td>
+                  <td>Increase yearly</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <h3>How to use this KPI layer</h3>
+          <p>These indicators are designed to make the strategy measurable across both perception and performance.</p>
+          <div class="accent-line"></div>
+          <ul>
+            <li><strong>Brand reach:</strong> website traffic, platform followers, and social engagement show visibility gains.</li>
+            <li><strong>Institutional quality:</strong> satisfaction and enrollment growth indicate stronger confidence in the faculty.</li>
+            <li><strong>Market readiness:</strong> partnerships and internships indicate employability alignment.</li>
+            <li><strong>Community strength:</strong> alumni registration and event participation reflect durable internal brand equity.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tag">3.3 Implementation Timeline</span>
+          <h2>Phased rollout</h2>
+        </div>
+        <p>The chapter organizes implementation into four phases that move from diagnosis to visibility, then employability, and finally stronger market positioning.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-card">
+          <div class="timeline-dot">1</div>
+          <div>
+            <h3>Phase 1 — Brand audit and research planning</h3>
+            <p><strong>Duration:</strong> 0–6 months</p>
+            <p><strong>Expected outcome:</strong> Strategic foundation</p>
+          </div>
+        </article>
+        <article class="timeline-card">
+          <div class="timeline-dot">2</div>
+          <div>
+            <h3>Phase 2 — Digital transformation</h3>
+            <p><strong>Duration:</strong> 6–18 months</p>
+            <p><strong>Expected outcome:</strong> Improved visibility</p>
+          </div>
+        </article>
+        <article class="timeline-card">
+          <div class="timeline-dot">3</div>
+          <div>
+            <h3>Phase 3 — Industry partnerships</h3>
+            <p><strong>Duration:</strong> 1–2 years</p>
+            <p><strong>Expected outcome:</strong> Higher employability</p>
+          </div>
+        </article>
+        <article class="timeline-card">
+          <div class="timeline-dot">4</div>
+          <div>
+            <h3>Phase 4 — Program development</h3>
+            <p><strong>Duration:</strong> 2–3 years</p>
+            <p><strong>Expected outcome:</strong> Stronger positioning</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="campaign">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tag">3.4 Campaign Planning</span>
+          <h2>Campaign logic: from weak prestige cues to visible institutional value</h2>
+        </div>
+        <p>The campaign is built around the idea that reputation in higher education depends not only on actual quality, but on how clearly prestige, career outcomes, research relevance, and institutional modernity are communicated.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="insight">
+          <h3>Problem definition</h3>
+          <p>The chapter states that the faculty competes in a market where public institutions are often perceived as traditional and less prestigious than private universities, even when they provide accessible, high-quality education.</p>
+          <p>This challenge is intensified by visible deficits in digital assets, modernized curricula, experiential pathways, and research amplification.</p>
+        </div>
+        <div class="insight">
+          <h3>Psychological targeting</h3>
+          <p>The campaign targets both students and parents. Students seek identity alignment with prestigious institutions, while parents respond strongly to visible prestige cues, employability prospects, and evidence of future success.</p>
+          <p>This makes storytelling, rankings, alumni outcomes, scholarships, and professional digital communication strategically essential.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px;">
+        <div class="insight">
+          <h3>Theoretical foundation highlighted in the chapter</h3>
+          <ul>
+            <li>Brand equity is shaped by awareness, perceived quality, associations, and loyalty.</li>
+            <li>Digital branding, research visibility, and employability signaling influence student choice and institutional image.</li>
+            <li>Social identity and status signaling are central to university preference and advocacy.</li>
+            <li>Merit-based scholarships can function as both access tools and prestige signals.</li>
+          </ul>
+        </div>
+        <div class="insight">
+          <h3>Situational diagnosis</h3>
+          <ul>
+            <li>Strengths: affordability, accessibility, regional positioning, and scale.</li>
+            <li>Weaknesses: limited applied training, insufficient international exposure, weak digital engagement, and low research amplification.</li>
+            <li>Strategic response: benchmark against stronger prestige-building institutions while converting accessible value into visible distinction.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pillars">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tag">3.5 Strategic Pillars</span>
+          <h2>Seven pillars of the rebranding and marketing campaign</h2>
+        </div>
+        <p>These pillars translate the campaign logic into practical levers that improve visibility, prestige, employability, and long-term reputation.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="pillar-card">
+          <h3>Pillar 1 — Digital Branding and Professional Website Overhaul</h3>
+          <p>A full digital transformation is presented as the first impression layer of institutional reputation.</p>
+          <ul>
+            <li>Conduct a full website audit and redesign using modern UX/UI and mobile-first architecture.</li>
+            <li>Introduce bilingual content, faculty profiles, research repositories, and SEO/GEO optimization.</li>
+            <li>Refresh the visual identity across platforms and professionalize social media management.</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <h3>Pillar 2 — Content Strategy, Storytelling, and Research Amplification</h3>
+          <p>The chapter positions content as the engine of emotional connection, stereotype correction, and visible proof of quality.</p>
+          <ul>
+            <li>Create a unified content calendar featuring alumni stories, faculty research, and student projects.</li>
+            <li>Amplify publications through summaries, DOI links, repository integration, and social media.</li>
+            <li>Encourage student-generated content around AI use and career journeys.</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <h3>Pillar 3 — Research Visibility and Academic Positioning</h3>
+          <p>Research is treated as a reputation multiplier and a ranking driver.</p>
+          <ul>
+            <li>Require repository uploads and build thematic research clusters.</li>
+            <li>Encourage international co-authorship and SDG-aligned projects.</li>
+            <li>Target high-impact journals and convert outputs into public-facing stories.</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <h3>Pillar 4 — Curriculum Modernization and AI Integration</h3>
+          <p>The chapter frames AI integration as a direct response to outdated, theory-heavy perceptions.</p>
+          <ul>
+            <li>Embed AI modules such as prompt engineering, analytics, and ethics across majors.</li>
+            <li>Refresh teaching materials using real-time AI-supported cases and hybrid formats.</li>
+            <li>Use learning technologies and custom tools to improve engagement and relevance.</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <h3>Pillar 5 — Alternative Assessment and Credit-Bearing Employability Pathways</h3>
+          <p>Experiential learning is presented as a prestige, employability, and psychological confidence mechanism.</p>
+          <ul>
+            <li>Introduce mandatory summer internships lasting 6–8 weeks with 3–6 graded credits.</li>
+            <li>Develop structured placements with companies, firms, and financial institutions.</li>
+            <li>Pilot micro-internships and industry capstones tied to transcripts and supervision.</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card">
+          <h3>Pillar 6 — Industry Partnerships and Alumni Engagement</h3>
+          <p>The chapter positions these networks as visible trust-building systems.</p>
+          <ul>
+            <li>Formalize agreements with quotas for internships and guest lectures.</li>
+            <li>Build alumni databases, mentorship systems, and annual networking events.</li>
+            <li>Launch executive education initiatives to strengthen external relevance.</li>
+          </ul>
+        </article>
+
+        <article class="pillar-card" style="grid-column: 1 / -1;">
+          <h3>Pillar 7 — Merit-Based Scholarship and Financial Aid Programs</h3>
+          <p>The final pillar treats scholarships not only as access mechanisms but also as strategic prestige signals that attract high-achieving students and reassure families about institutional quality.</p>
+          <ul>
+            <li>Launch merit-based awards for top public-school graduates and hybrid need-plus-merit pathways for Delta-region students.</li>
+            <li>Integrate scholarships with AI tracks, research opportunities, and credit-bearing internships.</li>
+            <li>Promote scholarship visibility through Open Days, digital channels, and annual scholar success storytelling.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tag">3.6 Monitoring, Evaluation, and Risk Management</span>
+          <h2>Control mechanisms for sustained execution</h2>
+        </div>
+        <p>The chapter recommends tracking progress through analytics, surveys, and annual regression updates, while using phased implementation and stakeholder involvement to mitigate resistance to change.</p>
+      </div>
+      <div class="grid-3">
+        <div class="insight">
+          <h3>Monitoring</h3>
+          <p>Track performance using digital analytics, satisfaction surveys, internship metrics, partnership growth, and research visibility indicators.</p>
+        </div>
+        <div class="insight">
+          <h3>Evaluation</h3>
+          <p>Use annual reviews and regression updates to test whether branding actions are improving demand, reputation, and engagement outcomes.</p>
+        </div>
+        <div class="insight">
+          <h3>Risk management</h3>
+          <p>Anticipate resistance to change and manage rollout through stakeholder participation, phased sequencing, and targeted resource allocation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="conclusion">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tag">3.7 Conclusion</span>
+          <h2>Strategic conclusion</h2>
+        </div>
+        <p>The chapter concludes that long-term reputation gains will come from combining structural improvements with deliberate prestige signaling and stronger public proof of value.</p>
+      </div>
+      <div class="callout">
+        <p>
+          The overall campaign is designed to convert current weaknesses into a coherent advantage: a faculty that is more visible, more employability-oriented, more research-active, more digitally professional, and more psychologically compelling to students and parents. By aligning with global standards, strengthening storytelling, modernizing curricula, and building merit-based prestige pathways, the Faculty is positioned to become a stronger regional brand with sustainable gains in trust, enrollment quality, and institutional competitiveness.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-card">
+        <h3>Deployment note</h3>
+        <p>This file is structured as a single, shareable HTML presentation page. It uses semantic sections, responsive layouts, accessible contrast, and polished visuals suitable for presentation, review, and deployment.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
